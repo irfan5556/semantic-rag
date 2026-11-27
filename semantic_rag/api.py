@@ -21,6 +21,15 @@ def create_app(service: RAGService | None = None) -> FastAPI:
     svc = service or build_service("auto")
     app = FastAPI(title="Semantic Caching & Cost-Aware Routing RAG")
 
+    @app.get("/")
+    def root() -> dict:
+        return {
+            "name": "Semantic Caching & Cost-Aware Routing RAG API",
+            "docs": "/docs",
+            "health": "/health",
+            "stats": "/stats",
+        }
+
     @app.post("/ask")
     def ask(req: AskRequest) -> dict:
         r = svc.ask(req.query.strip())
